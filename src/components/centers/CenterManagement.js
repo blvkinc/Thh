@@ -80,6 +80,29 @@ const CenterManagement = () => {
         { type: 'business_license', name: 'Business License', status: 'verified', uploadDate: '2023-09-10' },
         { type: 'insurance', name: 'Liability Insurance', status: 'verified', uploadDate: '2023-09-11' },
         { type: 'health_permit', name: 'Health Department Permit', status: 'verified', uploadDate: '2023-09-12' }
+      ],
+      socialMedia: {
+        facebook: 'https://facebook.com/wellnesshublondon',
+        instagram: 'https://instagram.com/wellnesshublondon',
+        twitter: 'https://twitter.com/wellnesshublondon',
+        linkedin: 'https://linkedin.com/company/wellnesshublondon',
+        youtube: '',
+        tiktok: ''
+      },
+      additionalServices: [
+        'Spa Services',
+        'Corporate Wellness Programs',
+        'Online Consultations'
+      ],
+      roomsAndSpaces: [
+        { name: 'Main Treatment Room', capacity: '1', description: 'Private room for individual treatments' },
+        { name: 'Group Yoga Studio', capacity: '20', description: 'Large studio with mirrors and yoga equipment' },
+        { name: 'Meditation Room', capacity: '12', description: 'Quiet space for meditation and mindfulness practices' }
+      ],
+      classesWorkshops: [
+        { name: 'Beginner Yoga', instructor: 'Sarah Mitchell', duration: '60', price: '25' },
+        { name: 'Mindfulness Workshop', instructor: 'Dr. James Wilson', duration: '90', price: '35' },
+        { name: 'Stress Management', instructor: 'Lisa Chen', duration: '45', price: '20' }
       ]
     },
     {
@@ -126,6 +149,26 @@ const CenterManagement = () => {
         { type: 'business_license', name: 'Business License', status: 'pending', uploadDate: '2024-02-05' },
         { type: 'insurance', name: 'Liability Insurance', status: 'verified', uploadDate: '2024-02-06' },
         { type: 'health_permit', name: 'Health Department Permit', status: 'pending', uploadDate: '2024-02-07' }
+      ],
+      socialMedia: {
+        facebook: '',
+        instagram: 'https://instagram.com/mindfultherapy',
+        twitter: '',
+        linkedin: 'https://linkedin.com/company/mindfultherapy',
+        youtube: '',
+        tiktok: ''
+      },
+      additionalServices: [
+        'Online Consultations',
+        'Mental Health Support'
+      ],
+      roomsAndSpaces: [
+        { name: 'Meditation Room', capacity: '8', description: 'Peaceful room for meditation sessions' },
+        { name: 'Counseling Office', capacity: '2', description: 'Private office for one-on-one counseling' }
+      ],
+      classesWorkshops: [
+        { name: 'Group Meditation', instructor: 'Dr. Lisa Anderson', duration: '45', price: '15' },
+        { name: 'Stress Relief Workshop', instructor: 'Sarah Thompson', duration: '120', price: '40' }
       ]
     },
     {
@@ -173,6 +216,28 @@ const CenterManagement = () => {
         { type: 'business_license', name: 'Business License', status: 'verified', uploadDate: '2023-06-15' },
         { type: 'insurance', name: 'Liability Insurance', status: 'expired', uploadDate: '2023-06-16' },
         { type: 'health_permit', name: 'Health Department Permit', status: 'verified', uploadDate: '2023-06-17' }
+      ],
+      socialMedia: {
+        facebook: 'https://facebook.com/holistichealthcenter',
+        instagram: '',
+        twitter: '',
+        linkedin: '',
+        youtube: 'https://youtube.com/c/holistichealthcenter',
+        tiktok: ''
+      },
+      additionalServices: [
+        'Detox Programs',
+        'Weight Management',
+        'Senior Care Programs'
+      ],
+      roomsAndSpaces: [
+        { name: 'Treatment Room 1', capacity: '1', description: 'Individual treatment room' },
+        { name: 'Treatment Room 2', capacity: '1', description: 'Individual treatment room' },
+        { name: 'Herbal Dispensary', capacity: '3', description: 'Area for herbal consultations and dispensing' }
+      ],
+      classesWorkshops: [
+        { name: 'Herbal Medicine Workshop', instructor: 'Dr. Michael Brown', duration: '180', price: '75' },
+        { name: 'Natural Healing Seminar', instructor: 'Dr. Sarah Green', duration: '240', price: '95' }
       ]
     }
   ];

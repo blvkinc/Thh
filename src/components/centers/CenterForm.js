@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Building, User, Mail, Phone, MapPin, Globe, Upload, Plus, Trash2, Clock } from 'lucide-react';
+import { Building, User, Mail, Phone, MapPin, Globe, Upload, Plus, Trash2, Clock, DollarSign } from 'lucide-react';
 import FormField from '../shared/FormField';
 import Button from '../shared/Button';
 import './CenterForm.css';
@@ -40,6 +40,29 @@ const CenterForm = ({ center = null, onSubmit, onCancel }) => {
     insuranceProvider: center?.insuranceProvider || '',
     establishedYear: center?.establishedYear || '',
     
+    // Social Media Links
+    socialMedia: center?.socialMedia || {
+      facebook: '',
+      instagram: '',
+      twitter: '',
+      linkedin: '',
+      youtube: '',
+      tiktok: ''
+    },
+    
+    // Additional Services (Step 3 from image)
+    additionalServices: center?.additionalServices || [],
+    
+    // Rooms & Spaces
+    roomsAndSpaces: center?.roomsAndSpaces || [
+      { name: '', capacity: '', description: '' }
+    ],
+    
+    // Classes & Workshops
+    classesWorkshops: center?.classesWorkshops || [
+      { name: '', instructor: '', duration: '', price: '' }
+    ],
+    
     // Status
     status: center?.status || 'pending'
   });
@@ -70,6 +93,24 @@ const CenterForm = ({ center = null, onSubmit, onCancel }) => {
     'Herbal Medicine',
     'Chiropractic',
     'Osteopathy'
+  ];
+
+  const additionalServiceOptions = [
+    'Spa Services',
+    'Wellness Retreats',
+    'Corporate Wellness Programs',
+    'Online Consultations',
+    'Health Screenings',
+    'Detox Programs',
+    'Weight Management',
+    'Stress Management',
+    'Pain Management',
+    'Mental Health Support',
+    'Addiction Recovery',
+    'Pregnancy Wellness',
+    'Senior Care Programs',
+    'Youth Programs',
+    'Group Therapy Sessions'
   ];
 
   const facilityOptions = [
@@ -135,6 +176,74 @@ const CenterForm = ({ center = null, onSubmit, onCancel }) => {
         ? [...prev[field], value]
         : prev[field].filter(item => item !== value)
     }));
+  };
+
+  const handleSocialMediaChange = (platform, value) => {
+    setFormData(prev => ({
+      ...prev,
+      socialMedia: {
+        ...prev.socialMedia,
+        [platform]: value
+      }
+    }));
+  };
+
+  const handleRoomChange = (index, field, value) => {
+    const updatedRooms = [...formData.roomsAndSpaces];
+    updatedRooms[index] = {
+      ...updatedRooms[index],
+      [field]: value
+    };
+    setFormData(prev => ({
+      ...prev,
+      roomsAndSpaces: updatedRooms
+    }));
+  };
+
+  const addRoom = () => {
+    setFormData(prev => ({
+      ...prev,
+      roomsAndSpaces: [...prev.roomsAndSpaces, { name: '', capacity: '', description: '' }]
+    }));
+  };
+
+  const removeRoom = (index) => {
+    if (formData.roomsAndSpaces.length > 1) {
+      const updatedRooms = formData.roomsAndSpaces.filter((_, i) => i !== index);
+      setFormData(prev => ({
+        ...prev,
+        roomsAndSpaces: updatedRooms
+      }));
+    }
+  };
+
+  const handleClassChange = (index, field, value) => {
+    const updatedClasses = [...formData.classesWorkshops];
+    updatedClasses[index] = {
+      ...updatedClasses[index],
+      [field]: value
+    };
+    setFormData(prev => ({
+      ...prev,
+      classesWorkshops: updatedClasses
+    }));
+  };
+
+  const addClass = () => {
+    setFormData(prev => ({
+      ...prev,
+      classesWorkshops: [...prev.classesWorkshops, { name: '', instructor: '', duration: '', price: '' }]
+    }));
+  };
+
+  const removeClass = (index) => {
+    if (formData.classesWorkshops.length > 1) {
+      const updatedClasses = formData.classesWorkshops.filter((_, i) => i !== index);
+      setFormData(prev => ({
+        ...prev,
+        classesWorkshops: updatedClasses
+      }));
+    }
   };
 
   const validateForm = () => {
@@ -445,6 +554,233 @@ const CenterForm = ({ center = null, onSubmit, onCancel }) => {
             onChange={handleChange}
             placeholder="Enter insurance provider name"
           />
+        </div>
+
+        {/* Social Media Links */}
+        <div className="form-section">
+          <h3 className="section-title">Social Media Links</h3>
+          
+          <div className="social-media-grid">
+            <FormField
+              label="Facebook"
+              type="url"
+              value={formData.socialMedia.facebook}
+              onChange={(e) => handleSocialMediaChange('facebook', e.target.value)}
+              placeholder="https://facebook.com/your-center"
+              helperText="Your Facebook page URL"
+            />
+            
+            <FormField
+              label="Instagram"
+              type="url"
+              value={formData.socialMedia.instagram}
+              onChange={(e) => handleSocialMediaChange('instagram', e.target.value)}
+              placeholder="https://instagram.com/your-center"
+              helperText="Your Instagram profile URL"
+            />
+            
+            <FormField
+              label="Twitter"
+              type="url"
+              value={formData.socialMedia.twitter}
+              onChange={(e) => handleSocialMediaChange('twitter', e.target.value)}
+              placeholder="https://twitter.com/your-center"
+              helperText="Your Twitter profile URL"
+            />
+            
+            <FormField
+              label="LinkedIn"
+              type="url"
+              value={formData.socialMedia.linkedin}
+              onChange={(e) => handleSocialMediaChange('linkedin', e.target.value)}
+              placeholder="https://linkedin.com/company/your-center"
+              helperText="Your LinkedIn company page URL"
+            />
+            
+            <FormField
+              label="YouTube"
+              type="url"
+              value={formData.socialMedia.youtube}
+              onChange={(e) => handleSocialMediaChange('youtube', e.target.value)}
+              placeholder="https://youtube.com/c/your-center"
+              helperText="Your YouTube channel URL"
+            />
+            
+            <FormField
+              label="TikTok"
+              type="url"
+              value={formData.socialMedia.tiktok}
+              onChange={(e) => handleSocialMediaChange('tiktok', e.target.value)}
+              placeholder="https://tiktok.com/@your-center"
+              helperText="Your TikTok profile URL"
+            />
+          </div>
+        </div>
+
+        {/* Additional Services */}
+        <div className="form-section">
+          <h3 className="section-title">Additional Services Provided (Optional)</h3>
+          <p className="section-description">
+            Select any additional services your center provides beyond the core wellness services.
+          </p>
+          
+          <div className="additional-services-grid">
+            {additionalServiceOptions.map((service) => (
+              <FormField
+                key={service}
+                type="checkbox"
+                name="additionalServices"
+                value={service}
+                onChange={(e) => handleMultiSelectChange('additionalServices', service, e.target.checked)}
+                label={service}
+                checked={formData.additionalServices.includes(service)}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Rooms & Spaces */}
+        <div className="form-section">
+          <h3 className="section-title">Rooms & Spaces</h3>
+          <p className="section-description">
+            Describe the different rooms and spaces available at your wellness center.
+          </p>
+          
+          {formData.roomsAndSpaces.map((room, index) => (
+            <div key={index} className="room-item">
+              <div className="room-header">
+                <h4>Room {index + 1}</h4>
+                {formData.roomsAndSpaces.length > 1 && (
+                  <button
+                    type="button"
+                    className="remove-room-btn"
+                    onClick={() => removeRoom(index)}
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                )}
+              </div>
+              
+              <div className="room-fields">
+                <div className="form-row">
+                  <FormField
+                    label="Room Name"
+                    type="text"
+                    value={room.name}
+                    onChange={(e) => handleRoomChange(index, 'name', e.target.value)}
+                    placeholder="e.g., Meditation Room, Yoga Studio"
+                  />
+                  
+                  <FormField
+                    label="Capacity"
+                    type="number"
+                    value={room.capacity}
+                    onChange={(e) => handleRoomChange(index, 'capacity', e.target.value)}
+                    placeholder="Maximum number of people"
+                    min="1"
+                  />
+                </div>
+                
+                <FormField
+                  label="Description"
+                  type="textarea"
+                  value={room.description}
+                  onChange={(e) => handleRoomChange(index, 'description', e.target.value)}
+                  placeholder="Describe the room and its features"
+                  rows={2}
+                />
+              </div>
+            </div>
+          ))}
+          
+          <Button
+            type="button"
+            variant="ghost"
+            icon={Plus}
+            onClick={addRoom}
+            className="add-room-btn"
+          >
+            Add Another Room
+          </Button>
+        </div>
+
+        {/* Classes & Workshops */}
+        <div className="form-section">
+          <h3 className="section-title">Classes & Workshops</h3>
+          <p className="section-description">
+            List the regular classes and workshops offered at your center.
+          </p>
+          
+          {formData.classesWorkshops.map((classItem, index) => (
+            <div key={index} className="class-item">
+              <div className="class-header">
+                <h4>Class/Workshop {index + 1}</h4>
+                {formData.classesWorkshops.length > 1 && (
+                  <button
+                    type="button"
+                    className="remove-class-btn"
+                    onClick={() => removeClass(index)}
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                )}
+              </div>
+              
+              <div className="class-fields">
+                <div className="form-row">
+                  <FormField
+                    label="Class/Workshop Name"
+                    type="text"
+                    value={classItem.name}
+                    onChange={(e) => handleClassChange(index, 'name', e.target.value)}
+                    placeholder="e.g., Beginner Yoga, Mindfulness Workshop"
+                  />
+                  
+                  <FormField
+                    label="Instructor"
+                    type="text"
+                    value={classItem.instructor}
+                    onChange={(e) => handleClassChange(index, 'instructor', e.target.value)}
+                    placeholder="Instructor name"
+                  />
+                </div>
+                
+                <div className="form-row">
+                  <FormField
+                    label="Duration (minutes)"
+                    type="number"
+                    value={classItem.duration}
+                    onChange={(e) => handleClassChange(index, 'duration', e.target.value)}
+                    placeholder="60"
+                    min="15"
+                    max="240"
+                    icon={Clock}
+                  />
+                  
+                  <FormField
+                    label="Price (£)"
+                    type="number"
+                    value={classItem.price}
+                    onChange={(e) => handleClassChange(index, 'price', e.target.value)}
+                    placeholder="25"
+                    min="0"
+                    step="0.01"
+                    icon={DollarSign}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+          
+          <Button
+            type="button"
+            variant="ghost"
+            icon={Plus}
+            onClick={addClass}
+            className="add-class-btn"
+          >
+            Add Another Class/Workshop
+          </Button>
         </div>
 
         {/* Status */}

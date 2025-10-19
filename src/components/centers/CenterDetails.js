@@ -278,6 +278,51 @@ const CenterDetails = ({ center, onEdit, onApprove, onClose }) => {
           </div>
         </div>
 
+        {/* Social Media Links */}
+        {center.socialMedia && Object.values(center.socialMedia).some(link => link) && (
+          <div className="details-section">
+            <h3 className="section-title">Social Media</h3>
+            <div className="social-media-links">
+              {center.socialMedia.facebook && (
+                <a href={center.socialMedia.facebook} target="_blank" rel="noopener noreferrer" className="social-link facebook">
+                  <Globe size={16} />
+                  Facebook
+                </a>
+              )}
+              {center.socialMedia.instagram && (
+                <a href={center.socialMedia.instagram} target="_blank" rel="noopener noreferrer" className="social-link instagram">
+                  <Globe size={16} />
+                  Instagram
+                </a>
+              )}
+              {center.socialMedia.twitter && (
+                <a href={center.socialMedia.twitter} target="_blank" rel="noopener noreferrer" className="social-link twitter">
+                  <Globe size={16} />
+                  Twitter
+                </a>
+              )}
+              {center.socialMedia.linkedin && (
+                <a href={center.socialMedia.linkedin} target="_blank" rel="noopener noreferrer" className="social-link linkedin">
+                  <Globe size={16} />
+                  LinkedIn
+                </a>
+              )}
+              {center.socialMedia.youtube && (
+                <a href={center.socialMedia.youtube} target="_blank" rel="noopener noreferrer" className="social-link youtube">
+                  <Globe size={16} />
+                  YouTube
+                </a>
+              )}
+              {center.socialMedia.tiktok && (
+                <a href={center.socialMedia.tiktok} target="_blank" rel="noopener noreferrer" className="social-link tiktok">
+                  <Globe size={16} />
+                  TikTok
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Facilities */}
         <div className="details-section">
           <h3 className="section-title">Facilities & Amenities</h3>
@@ -307,6 +352,78 @@ const CenterDetails = ({ center, onEdit, onApprove, onClose }) => {
             ))}
           </div>
         </div>
+
+        {/* Additional Services */}
+        {center.additionalServices && center.additionalServices.length > 0 && (
+          <div className="details-section full-width">
+            <h3 className="section-title">Additional Services</h3>
+            <div className="additional-services-list">
+              {center.additionalServices.map((service, index) => (
+                <div key={index} className="additional-service-tag">
+                  {service}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Rooms & Spaces */}
+        {center.roomsAndSpaces && center.roomsAndSpaces.length > 0 && (
+          <div className="details-section full-width">
+            <h3 className="section-title">Rooms & Spaces</h3>
+            <div className="rooms-grid">
+              {center.roomsAndSpaces.map((room, index) => (
+                <div key={index} className="room-card">
+                  <div className="room-header">
+                    <h4 className="room-name">{room.name}</h4>
+                    {room.capacity && (
+                      <span className="room-capacity">
+                        <Users size={14} />
+                        {room.capacity} people
+                      </span>
+                    )}
+                  </div>
+                  {room.description && (
+                    <p className="room-description">{room.description}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Classes & Workshops */}
+        {center.classesWorkshops && center.classesWorkshops.length > 0 && (
+          <div className="details-section full-width">
+            <h3 className="section-title">Classes & Workshops</h3>
+            <div className="classes-grid">
+              {center.classesWorkshops.map((classItem, index) => (
+                <div key={index} className="class-card">
+                  <div className="class-header">
+                    <h4 className="class-name">{classItem.name}</h4>
+                    {classItem.price && (
+                      <span className="class-price">£{classItem.price}</span>
+                    )}
+                  </div>
+                  <div className="class-details">
+                    {classItem.instructor && (
+                      <div className="class-instructor">
+                        <User size={14} />
+                        {classItem.instructor}
+                      </div>
+                    )}
+                    {classItem.duration && (
+                      <div className="class-duration">
+                        <Clock size={14} />
+                        {classItem.duration} minutes
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Documents */}
         <div className="details-section full-width">

@@ -117,6 +117,121 @@
   gap: 16px;
 }
 
+.social-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.additional-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.room-item {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.room-header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.remove-room-btn {
+  background: none;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.remove-room-btn:hover {
+  background: #fee2e2;
+}
+
+.room-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-room-btn {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+.class-item {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.class-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.class-header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.remove-class-btn {
+  background: none;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.remove-class-btn:hover {
+  background: #fee2e2;
+}
+
+.class-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-class-btn {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
 .field-error {
   display: flex;
   align-items: center;
@@ -159,6 +274,23 @@
   .hours-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  
+  .social-media-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .additional-services-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .room-item {
+    padding: 16px;
+  }
+  
+  .class-item {
+    padding: 16px;
   }
   
   .form-actions {

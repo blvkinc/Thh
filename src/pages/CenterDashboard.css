@@ -1,0 +1,183 @@
+.center-dashboard {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.center-dashboard .dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Global styles for center dashboard components */
+.center-dashboard h1 {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.center-dashboard h2 {
+  color: #374151;
+  font-weight: 600;
+}
+
+.center-dashboard h3 {
+  color: #374151;
+  font-weight: 600;
+}
+
+.center-dashboard p {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* Button styles */
+.center-dashboard .btn-primary {
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.center-dashboard .btn-primary:hover {
+  background: #047857;
+}
+
+.center-dashboard .btn-secondary {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.center-dashboard .btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* Card styles */
+.center-dashboard .card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.center-dashboard .card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Form styles */
+.center-dashboard input,
+.center-dashboard textarea,
+.center-dashboard select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.center-dashboard input:focus,
+.center-dashboard textarea:focus,
+.center-dashboard select:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+/* Status indicators */
+.center-dashboard .status-active {
+  color: #059669;
+  background: #ecfdf5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.center-dashboard .status-inactive {
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.center-dashboard .status-pending {
+  color: #d97706;
+  background: #fffbeb;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Loading states */
+.center-dashboard .loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+.center-dashboard .loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #059669;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 12px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .center-dashboard {
+    padding: 0;
+  }
+  
+  .center-dashboard .dashboard-container {
+    padding: 0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .center-dashboard {
+    background: white;
+  }
+  
+  .center-dashboard .btn-primary,
+  .center-dashboard .btn-secondary {
+    display: none;
+  }
+  
+  .center-dashboard .card {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+  }
+}
